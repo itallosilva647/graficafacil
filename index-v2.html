@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14243b"><meta name="description" content="Calculadora de preços e gestão de orçamentos para gráficas e personalizados.">
+<title>GráficaFácil — Gestão inteligente para gráficas</title>
+<style>
+:root{--navy:#14243b;--blue:#2563eb;--blue2:#eaf1ff;--bg:#f4f6fa;--text:#172338;--muted:#718096;--line:#e5eaf1;--green:#15966a;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--text)}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:var(--navy);color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:800;letter-spacing:-.5px}.logo{width:40px;height:40px;border-radius:12px;background:#2d70e8;display:grid;place-items:center;font-size:22px}.brand small{display:block;font-size:11px;color:#aebbd0;font-weight:500;letter-spacing:0}.navlabel{font-size:10px;color:#8292aa;text-transform:uppercase;letter-spacing:1.4px;margin:0 10px 8px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#c8d2e1;text-align:left;padding:12px;border-radius:10px;cursor:pointer;font:inherit;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#263c5b;color:#fff}.nav .ico{width:20px;text-align:center}.sidebar-foot{margin-top:auto;color:#9aabc2;font-size:12px;padding:10px}
+main{padding:34px clamp(18px,4vw,54px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.top h1{font-size:29px;letter-spacing:-1px;margin:3px 0 0}.profile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 13px;display:flex;align-items:center;gap:9px;font-size:13px}.avatar{background:#e9efff;color:#2456b5;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 3px 14px #1c31500a}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;letter-spacing:-.7px;margin-top:10px}.stat small{color:var(--muted)}.stat-icon{width:34px;height:34px;border-radius:10px;background:var(--blue2);display:grid;place-items:center}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:18px}.panel h2{font-size:17px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted);margin:0 0 19px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:#46556b}input,select{width:100%;padding:11px 12px;border:1px solid #dce3ed;border-radius:9px;background:#fff;color:var(--text);font:inherit;outline:none}input:focus,select:focus{border-color:#6795ef;box-shadow:0 0 0 3px #2563eb18}.hint{font-size:11px;color:var(--muted)}.range-line{display:flex;justify-content:space-between;align-items:center}.range-line output{font-weight:800;color:var(--blue)}input[type=range]{padding:0;accent-color:var(--blue);box-shadow:none}
+.result{background:linear-gradient(145deg,#142c4b,#1b4778);color:#fff;border-radius:15px;padding:21px;margin-top:17px}.result .muted{color:#b7c9e0;font-size:12px}.price{font-size:34px;font-weight:850;letter-spacing:-1px;margin:3px 0 15px}.resultrow{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #ffffff20;font-size:13px}.resultrow b{font-variant-numeric:tabular-nums}.actions{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:11px 15px;font-weight:750;cursor:pointer;font:inherit;font-size:13px}.primary{background:var(--blue);color:#fff}.secondary{background:#eef2f8;color:#314158}.whitebtn{background:#fff;color:#17375d}.section{display:none}.section.show{display:block}.quick{display:grid;gap:10px}.quick button{border:1px solid var(--line);background:#fff;padding:13px;border-radius:11px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px}.quick button:hover{border-color:#a9c2f5;background:#f8faff}.quick b{display:block;font-size:13px}.quick small{color:var(--muted);font-size:11px}.quickicon{width:36px;height:36px;border-radius:10px;background:#f0f4fb;display:grid;place-items:center;font-size:17px}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left}.table th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}.notice{padding:12px 14px;background:#eff6ff;border:1px solid #dbeafe;color:#2453a6;border-radius:10px;font-size:12px;margin-top:15px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:680px){.app{display:block}.sidebar{padding:14px;gap:12px}.sidebar .navlabel,.sidebar-foot{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.brand{font-size:17px}.logo{width:34px;height:34px}.top{align-items:flex-start}.top h1{font-size:23px}.profile{display:none}main{padding:22px 14px}.cards{gap:9px}.stat{padding:13px}.stat strong{font-size:20px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:16px}}
+@media print{.sidebar,.top,.actions,.notice{display:none!important}body{background:#fff}.app{display:block}main{padding:0;max-width:none}.section{display:none!important}#calculator{display:block!important}.grid{display:block}.panel{border:0;box-shadow:none;padding:10px}.result{background:#eef3fb;color:#14243b}.result .muted{color:#52647d}.resultrow{border-color:#ccd6e4}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">✦</div><div>GráficaFácil<small>Gestão inteligente para gráficas</small></div></div>
+  <div><p class="navlabel">Principal</p><nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Visão geral</button>
+    <button data-page="calculator"><span class="ico">⌗</span>Calculadora de preços</button>
+    <button data-page="materials"><span class="ico">▤</span>Materiais e insumos</button>
+    <button data-page="quotes"><span class="ico">▧</span>Orçamentos</button>
+    <button data-page="history"><span class="ico">◷</span>Histórico</button>
+  </nav></div>
+  <div><p class="navlabel">Gestão</p><nav class="nav"><button data-page="finance"><span class="ico">▥</span>Financeiro</button>
+    <button data-page="settings"><span class="ico">⚙</span>Minha gráfica</button></nav></div>
+  <div class="sidebar-foot">Versão 2.0 · Orçamentos e atendimento</div>
+</aside>
+<main>
+  <header class="top"><div><div class="eyebrow">Painel de controle</div><h1 id="pageTitle">Visão geral</h1></div><div class="profile"><div class="avatar">GF</div><span id="profileCompany">Minha gráfica</span></div></header>
+
+  <section id="dashboard" class="section show">
+    <div class="cards">
+      <div class="stat"><div class="stat-top">Orçamentos calculados <span class="stat-icon">▧</span></div><strong id="statCount">0</strong><small>Nesta sessão</small></div>
+      <div class="stat"><div class="stat-top">Custo médio <span class="stat-icon">⌁</span></div><strong id="statCost">R$ 0,00</strong><small>Dos cálculos salvos</small></div>
+      <div class="stat"><div class="stat-top">Venda estimada <span class="stat-icon">↗</span></div><strong id="statSales">R$ 0,00</strong><small>Soma dos preços sugeridos</small></div>
+      <div class="stat"><div class="stat-top">Lucro estimado <span class="stat-icon">✧</span></div><strong id="statProfit">R$ 0,00</strong><small>Antes de impostos não informados</small></div>
+    </div>
+    <div class="grid">
+      <div class="panel"><h2>Comece por aqui</h2><p class="sub">Escolha um produto e monte seu primeiro preço de venda.</p><div class="quick">
+        <button onclick="go('calculator','Cartão de visita')"><span class="quickicon">▤</span><span><b>Gráfica rápida</b><small>Cartões, panfletos, folders e apostilas</small></span></button>
+        <button onclick="go('calculator','Banner / lona')"><span class="quickicon">▧</span><span><b>Comunicação visual</b><small>Banners, lonas, placas e fachadas</small></span></button>
+        <button onclick="go('calculator','Caneca personalizada')"><span class="quickicon">☕</span><span><b>Personalizados</b><small>Canecas, camisetas, brindes e lembranças</small></span></button>
+        <button onclick="go('calculator','Adesivo / etiqueta')"><span class="quickicon">▨</span><span><b>Adesivos e rótulos</b><small>Vinil, etiquetas e materiais recortados</small></span></button>
+      </div></div>
+      <div class="panel"><h2>Últimos cálculos</h2><p class="sub">Seus orçamentos mais recentes.</p><div id="recent" class="empty">Nenhum cálculo realizado ainda.<br>Seu histórico aparecerá aqui.</div></div>
+    </div>
+    <div class="notice">Dica: inclua todos os custos de produção, inclusive perdas e acabamento. O preço sugerido usa margem sobre o valor de venda.</div>
+  </section>
+
+  <section id="calculator" class="section">
+    <div class="grid">
+      <div class="panel">
+        <h2>Calculadora de preços</h2><p class="sub">Preencha os custos do produto. O resultado é atualizado automaticamente.</p>
+        <div class="formgrid">
+          <div class="field full"><label for="product">Tipo de produto</label><select id="product">
+            <optgroup label="Gráfica rápida"><option>Cartão de visita</option><option>Panfleto / flyer</option><option>Folder</option><option>Banner / lona</option><option>Adesivo / etiqueta</option><option>Cartaz / pôster</option><option>Apostila / encadernação</option></optgroup>
+            <optgroup label="Comunicação visual"><option>Placa / sinalização</option><option>Fachada</option><option>Envelopamento</option><option>Letra caixa</option></optgroup>
+            <optgroup label="Personalizados"><option>Caneca personalizada</option><option>Camiseta personalizada</option><option>Squeeze / copo</option><option>Chaveiro / brinde</option><option>Convite / lembrancinha</option><option>Caixa personalizada</option></optgroup>
+            <optgroup label="Sublimação e corte"><option>Produto sublimado</option><option>MDF / acrílico cortado</option><option>Gravação a laser</option><option>Outro produto</option></optgroup>
+          </select></div>
+          <div class="field"><label for="client">Nome do cliente</label><input id="client" placeholder="Ex.: Maria Oliveira"></div>
+          <div class="field"><label for="clientPhone">WhatsApp do cliente</label><input id="clientPhone" inputmode="tel" placeholder="DDD + número"></div>
+          <div class="field full"><label for="jobNotes">Detalhes do pedido (opcional)</label><input id="jobNotes" placeholder="Ex.: 4x0 cores, papel 250g, entrega sexta-feira"></div>
+          <div class="field"><label for="quantity">Quantidade de unidades</label><input id="quantity" type="number" min="1" value="100"></div>
+          <div class="field"><label for="material">Materiais e insumos (R$)</label><input id="material" type="number" min="0" step=".01" value="35"></div>
+          <div class="field"><label for="printing">Impressão / máquina (R$)</label><input id="printing" type="number" min="0" step=".01" value="20"></div>
+          <div class="field"><label for="labor">Mão de obra (R$)</label><input id="labor" type="number" min="0" step=".01" value="15"></div>
+          <div class="field"><label for="finishing">Acabamento / terceiros (R$)</label><input id="finishing" type="number" min="0" step=".01" value="10"></div>
+          <div class="field"><label for="other">Outros custos (R$)</label><input id="other" type="number" min="0" step=".01" value="5"></div>
+          <div class="field"><label for="waste">Desperdício (%)</label><input id="waste" type="number" min="0" max="100" step=".5" value="5"></div>
+          <div class="field full"><div class="range-line"><label for="margin">Margem de lucro sobre a venda</label><output id="marginLabel">40%</output></div><input id="margin" type="range" min="5" max="85" value="40"></div>
+        </div>
+        <div class="actions"><button class="btn primary" id="save">Salvar cálculo</button><button class="btn secondary" id="reset">Limpar campos</button></div>
+      </div>
+      <div>
+        <div class="panel"><h2>Resultado do orçamento</h2><p class="sub">Preço recomendado com base nos custos informados.</p>
+          <div class="result"><div class="muted">PREÇO TOTAL SUGERIDO</div><div class="price" id="totalPrice">R$ 0,00</div><div class="resultrow"><span>Custo total</span><b id="costTotal">R$ 0,00</b></div><div class="resultrow"><span>Lucro estimado</span><b id="profitTotal">R$ 0,00</b></div><div class="resultrow"><span>Preço por unidade</span><b id="unitPrice">R$ 0,00</b></div><div class="resultrow"><span>Custo por unidade</span><b id="unitCost">R$ 0,00</b></div></div>
+          <div class="actions"><button class="btn primary" id="shareWhatsApp">Enviar pelo WhatsApp</button><button class="btn secondary" id="printQuote">Imprimir / salvar PDF</button></div>
+          <div class="notice">O cálculo considera desperdício aplicado aos custos de produção e margem calculada sobre o preço de venda. Impostos, taxas de cartão e frete podem ser adicionados em “Outros custos”.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="materials" class="section"><div class="panel"><h2>Materiais e insumos</h2><p class="sub">Cadastre materiais para organizar os custos recorrentes da sua gráfica.</p><div class="formgrid"><div class="field"><label>Nome do material</label><input id="matName" placeholder="Ex.: Papel couchê 250g"></div><div class="field"><label>Custo de compra (R$)</label><input id="matCost" type="number" min="0" step=".01" placeholder="0,00"></div><div class="field"><label>Unidade</label><select id="matUnit"><option>unidade</option><option>folha</option><option>metro</option><option>m²</option><option>kg</option><option>litro</option><option>pacote</option></select></div><div class="field" style="align-self:end"><button class="btn primary" id="addMaterial">Adicionar material</button></div></div><div id="materialsList" class="empty">Nenhum material cadastrado.</div></div></section>
+  <section id="quotes" class="section"><div class="panel"><h2>Orçamentos</h2><p class="sub">Cálculos salvos podem ser consultados e impressos nesta área.</p><div id="quotesList" class="empty">Ainda não há orçamentos. Salve um cálculo para começar.</div></div></section>
+  <section id="history" class="section"><div class="panel"><h2>Histórico de cálculos</h2><p class="sub">Todos os cálculos salvos nesta sessão do navegador.</p><div id="historyList" class="empty">Nenhum cálculo salvo.</div></div></section>
+  <section id="settings" class="section"><div class="panel"><h2>Dados da sua gráfica</h2><p class="sub">Essas informações aparecem nos textos dos orçamentos compartilhados.</p>
+    <div class="formgrid">
+      <div class="field"><label for="companyName">Nome da gráfica</label><input id="companyName" placeholder="Ex.: Gráfica do Itallo"></div>
+      <div class="field"><label for="companyPhone">WhatsApp comercial</label><input id="companyPhone" inputmode="tel" placeholder="DDD + número"></div>
+      <div class="field full"><label for="companyAddress">Endereço ou cidade (opcional)</label><input id="companyAddress" placeholder="Ex.: Olinda - PE"></div>
+    </div>
+    <div class="actions"><button class="btn primary" id="saveSettings">Salvar dados da gráfica</button></div>
+    <div class="notice">Nesta versão, os dados e orçamentos ficam salvos neste navegador. Ainda não há sincronização na nuvem nem login de usuários.</div>
+  </div></section>
+  <section id="finance" class="section"><div class="panel"><h2>Resumo financeiro</h2><p class="sub">Indicadores calculados a partir dos orçamentos salvos.</p><div class="cards"><div class="stat"><div class="stat-top">Custos acumulados</div><strong id="finCost">R$ 0,00</strong></div><div class="stat"><div class="stat-top">Vendas estimadas</div><strong id="finSales">R$ 0,00</strong></div><div class="stat"><div class="stat-top">Lucro estimado</div><strong id="finProfit">R$ 0,00</strong></div><div class="stat"><div class="stat-top">Pedidos calculados</div><strong id="finCount">0</strong></div></div><p class="hint">Este painel é uma estimativa gerencial, não substitui controle contábil ou fiscal.</p></div></section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let history=JSON.parse(localStorage.getItem('gf_history')||'[]'), materials=JSON.parse(localStorage.getItem('gf_materials')||'[]'), current=null;
+const pages={dashboard:'Visão geral',calculator:'Calculadora de preços',materials:'Materiais e insumos',quotes:'Orçamentos',history:'Histórico',finance:'Financeiro',settings:'Minha gráfica'};
+function go(page,product){document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));$(page).classList.add('show');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageTitle').textContent=pages[page];if(product){$('product').value=product;calc()}if(page==='materials')renderMaterials();if(page==='quotes')renderTable('quotesList');if(page==='history')renderTable('historyList');if(page==='dashboard')renderDashboard();if(page==='finance')renderDashboard();if(page==='settings')loadSettings();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function val(id){return Math.max(0,Number($(id).value)||0)}
+function calc(){let qty=Math.max(1,Math.floor(val('quantity'))),base=val('material')+val('printing')+val('labor')+val('finishing')+val('other'),waste=Math.min(100,val('waste'))/100, cost=base*(1+waste),margin=Math.min(85,Math.max(0,val('margin')))/100,price=margin<1?cost/(1-margin):0,profit=price-cost;current={product:$('product').value,client:$('client').value.trim(),clientPhone:$('clientPhone').value.trim(),notes:$('jobNotes').value.trim(),qty,base,waste,cost,margin,price,profit,unit:price/qty,unitCost:cost/qty,date:new Date().toISOString()};$('marginLabel').textContent=Math.round(margin*100)+'%';$('totalPrice').textContent=money(price);$('costTotal').textContent=money(cost);$('profitTotal').textContent=money(profit);$('unitPrice').textContent=money(price/qty);$('unitCost').textContent=money(cost/qty)}
+['product','quantity','material','printing','labor','finishing','other','waste','margin'].forEach(id=>$(id).addEventListener('input',calc));
+$('save').addEventListener('click',()=>{calc();history.unshift(current);localStorage.setItem('gf_history',JSON.stringify(history));renderDashboard();alert('Orçamento salvo no histórico!')});
+function getSettings(){return JSON.parse(localStorage.getItem('gf_settings')||'{}')}
+function loadSettings(){let s=getSettings();$('companyName').value=s.name||'';$('companyPhone').value=s.phone||'';$('companyAddress').value=s.address||'';$('profileCompany').textContent=s.name||'Minha gráfica'}
+$('saveSettings').addEventListener('click',()=>{let s={name:$('companyName').value.trim(),phone:$('companyPhone').value.trim(),address:$('companyAddress').value.trim()};localStorage.setItem('gf_settings',JSON.stringify(s));$('profileCompany').textContent=s.name||'Minha gráfica';alert('Dados da gráfica salvos!')});
+function quoteText(){calc();let s=getSettings(),name=s.name||'GráficaFácil',lines=[`ORÇAMENTO — ${name}`,`Produto: ${current.product}`,`Cliente: ${current.client||'Não informado'}`,`Quantidade: ${current.qty} unidade(s)`,current.notes?`Detalhes: ${current.notes}`:'',`Custo estimado: ${money(current.cost)}`,`Preço total: ${money(current.price)}`,`Preço por unidade: ${money(current.unit)}`,`Lucro estimado: ${money(current.profit)}`,s.address?`Local: ${s.address}`:'',s.phone?`Contato: ${s.phone}`:'','Orçamento sujeito à confirmação de prazo e condições.'];return lines.filter(Boolean).join('\\n')}
+$('shareWhatsApp').addEventListener('click',()=>{let digits=($('clientPhone').value||'').replace(/\\D/g,'');let url='https://wa.me/'+(digits||'')+'?text='+encodeURIComponent(quoteText());window.open(url,'_blank','noopener')});
+$('printQuote').addEventListener('click',()=>{calc();window.print()});
+$('reset').addEventListener('click',()=>{['material','printing','labor','finishing','other'].forEach(id=>$(id).value=0);$('quantity').value=1;$('waste').value=0;$('margin').value=40;calc()});
+function tableHTML(){if(!history.length)return '<div class="empty">Nenhum cálculo salvo ainda.</div>';return '<table class="table"><thead><tr><th>Produto</th><th>Qtd.</th><th>Custo</th><th>Preço sugerido</th><th>Lucro</th><th>Data</th></tr></thead><tbody>'+history.map(x=>`<tr><td>${esc(x.product)}</td><td>${x.qty}</td><td>${money(x.cost)}</td><td><b>${money(x.price)}</b></td><td style="color:#15966a">${money(x.profit)}</td><td>${new Date(x.date).toLocaleDateString('pt-BR')}</td></tr>`).join('')+'</tbody></table><div class="actions"><button class="btn secondary" onclick="window.print()">Imprimir / salvar PDF</button><button class="btn secondary" onclick="clearHistory()">Limpar histórico</button></div>'}
+function renderTable(id){$(id).innerHTML=tableHTML()}
+function renderDashboard(){let n=history.length,c=history.reduce((a,x)=>a+x.cost,0),s=history.reduce((a,x)=>a+x.price,0),p=s-c;$('statCount').textContent=n;$('statCost').textContent=money(n?c/n:0);$('statSales').textContent=money(s);$('statProfit').textContent=money(p);$('finCost').textContent=money(c);$('finSales').textContent=money(s);$('finProfit').textContent=money(p);$('finCount').textContent=n;$('recent').innerHTML=history.length?history.slice(0,4).map(x=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><span><b>${esc(x.product)}</b><br><small style="color:var(--muted)">${x.qty} unidades</small></span><b>${money(x.price)}</b></div>`).join(''):'<div class="empty">Nenhum cálculo realizado ainda.<br>Seu histórico aparecerá aqui.</div>'}
+function clearHistory(){if(confirm('Deseja apagar todo o histórico?')){history=[];localStorage.setItem('gf_history','[]');renderTable('historyList');renderDashboard()}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('addMaterial').addEventListener('click',()=>{let name=$('matName').value.trim(),cost=Number($('matCost').value);if(!name||!Number.isFinite(cost)||cost<0){alert('Informe o nome e um custo válido.');return}materials.push({name,cost,unit:$('matUnit').value});localStorage.setItem('gf_materials',JSON.stringify(materials));$('matName').value='';$('matCost').value='';renderMaterials()});
+function renderMaterials(){$('materialsList').innerHTML=materials.length?'<table class="table"><thead><tr><th>Material</th><th>Custo</th><th>Unidade</th></tr></thead><tbody>'+materials.map(m=>`<tr><td>${esc(m.name)}</td><td>${money(m.cost)}</td><td>${esc(m.unit)}</td></tr>`).join('')+'</tbody></table>':'<div class="empty">Nenhum material cadastrado.</div>'}
+calc();renderDashboard();
+</script>
+</body></html>
